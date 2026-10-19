@@ -4,7 +4,7 @@ Neumann KH DSP speakers are controlled over the Sennheiser Sound Control protoco
 
 **Tested hardware:** KH 120 II (firmware `1_7_3`) and KH 750 DSP (firmware `2_1_2`). The KH 750 DSP reports its product as `KH 750`. Behaviour on other models or firmware versions is **not tested on hardware**.
 
-Source marks **[measured]**, **[in use]**, **[khtool]**, **[manual]**, **[Sennheiser]**: see the legend on [[Home]]. Where Sennheiser's general developer guide and the Neumann devices disagree, the measurement wins and both are named.
+Source marks **[measured]**, **[in use]**, **[khtool]**, **[Sennheiser]**: see the legend on [[Home]]. Where Sennheiser's general developer guide and the Neumann devices disagree, the measurement wins and both are named.
 
 ## Transport
 
@@ -26,7 +26,7 @@ Source marks **[measured]**, **[in use]**, **[khtool]**, **[manual]**, **[Sennhe
 - One JSON object per line. [measured]
 - The devices end each reply line with CR+LF (`\r\n`). [measured]
 - Requests ended with CR+LF are accepted. [measured]
-- JSON has no `NaN` or `Infinity`; a client must not send non-finite numbers.
+- JSON itself has no `NaN` or `Infinity` (RFC 8259), so a client must not send non-finite numbers; how the devices react to them is not tested on hardware.
 
 ## Requests and answers
 
@@ -128,7 +128,7 @@ No 400 was seen in any probe of the full command tree, the error cases or the bu
 
 ### Writable or not
 
-The device's own `osc/limits` reports a `writeable` flag [measured], and the khtool schema dump carries the same flag [khtool] (schema dump). It is unreliable: 17 fields that `osc/limits` reports as writable refuse a write, 7 on the KH 120 II and 10 on the KH 750, among them `ui/control_mode` on both models; where the reply was recorded it was 405. It also fails the other way: `audio/out/delay`, `audio/out/mute`, `device/standby/auto_standby_time` and `device/standby/level` accept writes on both models but carry no `writeable` flag at all, and neither does `audio/out/level` [in use]. Only a write test on hardware shows whether a field can be written. [measured] The fields concerned are listed in [[SSC-Paths]] and [[Limits-and-Untested]].
+The device's own `osc/limits` reports a `writeable` flag [measured], and the khtool schema dump carries the same flag [khtool] (schema dump). It is unreliable: 17 fields that `osc/limits` reports as writable refuse a write, 7 on the KH 120 II and 10 on the KH 750, among them `ui/control_mode` on both models; where the reply was recorded it was 405. It also fails the other way: `audio/out/delay`, `audio/out/mute`, `device/standby/auto_standby_time` and `device/standby/level` accept writes on both models but carry no `writeable` flag at all, and neither does `audio/out/level`, which clients write in normal operation [in use]. Only a write test on hardware shows whether a field can be written. [measured] The fields concerned are listed in [[SSC-Paths]] and [[Limits-and-Untested]].
 
 ## Introspection: osc/schema and osc/limits
 

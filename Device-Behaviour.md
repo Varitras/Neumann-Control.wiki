@@ -2,7 +2,7 @@
 
 How the speakers behave in operation, as far as it is known. Tested hardware: **KH 120 II** (firmware `1_7_3`) and **KH 750 DSP** (firmware `2_1_2`; it reports its product as `KH 750`). KH 80 DSP and KH 150 are **not tested on hardware** (see [[Limits-and-Untested]]).
 
-Source marks **[measured]**, **[in use]**, **[khtool]**, **[manual]**: see the legend on [[Home]].
+Source marks **[measured]**, **[khtool]**, **[manual]**: see the legend on [[Home]].
 
 ## Overview
 

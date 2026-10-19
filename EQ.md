@@ -2,7 +2,7 @@
 
 The speakers have parametric EQs organised in **containers**. Each container holds a fixed number of **bands**, and each parameter is stored as one array with one entry per band.
 
-Source marks **[measured]**, **[khtool]**, **[manual]**: see the legend on [[Home]]. Tested hardware: KH 120 II firmware `1_7_3`, KH 750 DSP firmware `2_1_2`, two units of each. Ranges, units and filter types on this page are what the speakers report about themselves via `osc/limits`; value types and array lengths come from reading every leaf.
+Source mark **[measured]**: see the legend on [[Home]]. Tested hardware: KH 120 II firmware `1_7_3`, KH 750 DSP firmware `2_1_2`, two units of each. Ranges, units and filter types on this page are what the speakers report about themselves via `osc/limits`; value types and array lengths come from reading every leaf.
 
 ## Structure
 
@@ -49,7 +49,7 @@ Measured on a KH 750 with a 50 Hz sine at input B and the Sub output meter, whic
 
 ## Filter shapes
 
-21 cases on the KH 750 (same setup) were within about 0.7 dB of the analog RBJ cookbook prototypes with `gain` flat and `boost` as the height: `PARAMETRIC`, `LOSHELF`, `HISHELF`, `LOWPASS` and `HIGHPASS` (2nd order with Q), `NOTCH`, `HI6DB` and `LO6DB` (1st order); `ALLPASS` and `INVERSION` changed no level [measured].
+Of 21 cases on the KH 750 (same setup), 20 were within about 0.8 dB of the analog RBJ cookbook prototypes with `gain` flat and `boost` as the height: `PARAMETRIC`, `LOSHELF`, `HISHELF`, `LOWPASS` and `HIGHPASS` (2nd order with Q), `NOTCH` beside the tone, `HI6DB` and `LO6DB` (1st order); `ALLPASS` and `INVERSION` changed the level by at most 0.5 dB. The notch on the tone reached the floor of the measurement (see below) [measured].
 
 - `BANDPASS` is the constant-skirt form `s / (s² + s/Q + 1)`: its centre is +20·log10(Q) dB (Q 2: +6.0 dB measured) [measured].
 - A peak beside the tone read 0.7–0.8 dB below the prototype, so the device's Q may be defined slightly narrower [measured].

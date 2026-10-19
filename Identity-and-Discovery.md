@@ -2,7 +2,7 @@
 
 How a speaker identifies itself over SSC, how it announces itself on the network, and what that means for its address.
 
-Source marks **[measured]**, **[khtool]**, **[manual]**: see the legend on [[Home]]. Tested hardware: KH 120 II firmware `1_7_3`, KH 750 DSP firmware `2_1_2`, two units of each. Types and flags below are what the speakers report about themselves via `osc/limits`, checked by reading every leaf. Other models (KH 80 DSP, KH 150, ...) are **not tested on hardware** (see [[Limits-and-Untested]]).
+Source marks **[measured]**, **[Sennheiser]**: see the legend on [[Home]]. Tested hardware: KH 120 II firmware `1_7_3`, KH 750 DSP firmware `2_1_2`, two units of each. Types and flags below are what the speakers report about themselves via `osc/limits`, checked by reading every leaf. Other models (KH 80 DSP, KH 150, ...) are **not tested on hardware** (see [[Limits-and-Untested]]).
 
 ## Identity fields
 
