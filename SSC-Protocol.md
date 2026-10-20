@@ -122,6 +122,7 @@ Because the position varies (first missing node, parent, leaf), it does not reli
 | 404 | The path does not exist on this model, or a container was queried | [measured] |
 | 405 | `set` on a field that cannot be written. Sennheiser's error list has no 405 | [measured], [Sennheiser] |
 | 406 | Wrong value type in a `set`, an out-of-range value on some paths (`ui/logo/brightness`; `audio/out/delay` on the KH 750 clamps instead), a too short EQ array, or a wrong argument form in `osc/schema` / `osc/limits` | [measured] |
+| 413 | `request too long`: the request has more than 29 JSON tokens — every object, array, key and scalar, `null` entries and the `osc/xid` included. The byte length does not matter (855 bytes in 29 tokens were taken, 151 bytes in 31 refused). The reply `{"osc":{"error":[413,{"desc":"request too long"}]}}` carries no xid. Measured on the KH 120 II; the KH 750 was not tested | [measured] |
 | 454 | Malformed `osc/schema` / `osc/limits` request; unknown address in a subscription | [measured] |
 
 No 400 was seen in any probe of the full command tree, the error cases or the bundled messages; its real format on Neumann is not recorded [measured]. Sennheiser's guide lists 400 (`message not understood`) among other codes such as 310 (`subscription terminates`) and 414 (`request too complex`) [Sennheiser].
@@ -155,7 +156,7 @@ A full walk with one request per level and one `osc/limits` request per leaf too
 | Pattern in a container name | `{"audio":{"*":{"level":null}}}` | `level` of every output (one on the KH 120 II, three on the KH 750) | [measured] |
 | Pattern `?` | `{"audio":{"out?":{"level":null}}}` | `out1` and `out2` on the KH 750 | [measured] |
 | No match | e.g. `out?` on the KH 120 II | `{}`, no error | [measured] |
-| Transaction id | `{"osc":{"xid":4711},"audio":{"out":{"level":null}}}` | The answer plus `"osc":{"xid":4711}` in the **same line**; string ids work too | [measured] |
+| Transaction id | `{"osc":{"xid":4711},"audio":{"out":{"level":null}}}` | The answer plus `"osc":{"xid":4711}` in the **same line**; string ids work too. The xid adds 4 tokens to the 29-token request limit: a set of a 20-entry list four levels deep (an `eq3` leaf of the KH 120 II) is exactly 29 tokens without it and refused with it (413), so such a request goes without an xid and its reply is matched by its path (see [Error codes](#error-codes)) | [measured] |
 | Ping | `{"osc":{"ping":null}}` | `{"osc":{"ping":null}}` | [measured] |
 | Protocol version | `{"osc":{"version":null}}` | `"1.1"` | [measured] |
 | Subscription support | `{"osc":{"feature":{"subscription":null}}}` | `true` | [measured] |

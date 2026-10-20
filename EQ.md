@@ -32,7 +32,9 @@ An array of the container's full length with `null` in every place but one chang
 <- {"audio":{"out":{"eq2":{"gain":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0]}}}}
 ```
 
-Writing one band this way cannot overwrite a change another client made to a different band in the meantime. Asking for a container instead of a leaf does not return its leaves: `{"audio":{"out":{"eq2":null}}}` answers 404 at the container, on both models [measured]. Error format: [[SSC-Protocol]].
+Writing one band this way cannot overwrite a change another client made to a different band in the meantime.
+
+**Request size:** a KH 120 II refuses a request of more than 29 JSON tokens with 413 `request too long`. A set of a 20-band leaf (`eq3`) is exactly 29 tokens; with an `osc/xid` it is 33 and refused, so such writes go without the xid. The six leaves of one band in one message are refused for the same reason: a band is always written leaf by leaf [measured]. Details: [[SSC-Protocol]]. Asking for a container instead of a leaf does not return its leaves: `{"audio":{"out":{"eq2":null}}}` answers 404 at the container, on both models [measured]. Error format: [[SSC-Protocol]].
 
 ## What gain and boost do
 
@@ -49,11 +51,23 @@ Measured on a KH 750 with a 50 Hz sine at input B and the Sub output meter, whic
 
 ## Filter shapes
 
-Of 21 cases on the KH 750 (same setup), 20 were within about 0.8 dB of the analog RBJ cookbook prototypes with `gain` flat and `boost` as the height: `PARAMETRIC`, `LOSHELF`, `HISHELF`, `LOWPASS` and `HIGHPASS` (2nd order with Q), `NOTCH` beside the tone, `HI6DB` and `LO6DB` (1st order); `ALLPASS` and `INVERSION` changed the level by at most 0.5 dB. The notch on the tone reached the floor of the measurement (see below) [measured].
+Measured with full sweeps on a KH 120 II (REW and a calibrated measurement microphone; each setting of one band against the same band switched off, which removes room, microphone and speaker) [measured]:
 
-- `BANDPASS` is the constant-skirt form `s / (s² + s/Q + 1)`: its centre is +20·log10(Q) dB (Q 2: +6.0 dB measured) [measured].
-- A peak beside the tone read 0.7–0.8 dB below the prototype, so the device's Q may be defined slightly narrower [measured].
-- A notch on the tone read −68 dB, the floor of the measurement [measured].
+| `type` | What `q` means | Shape | Source |
+|---|---|---|---|
+| `PARAMETRIC` | cookbook Q | RBJ cookbook peak at the band frequency, height = `boost`; within 0.03–0.06 dB from 100 Hz to 8 kHz (Q 0.5, 1, 4; ±6 dB) | [measured] |
+| `LOSHELF`, `HISHELF` | **cookbook shelf slope S**, not Q | RBJ cookbook shelf, `frequency` = midpoint, height = `boost`; `q` 1 is the steepest shelf without overshoot, `q` 2 overshoots slightly. Read as S: a few hundredths of a dB; read as Q: off by up to about 1 dB | [measured] |
+| `LOWPASS`, `HIGHPASS` | cookbook Q | 2nd order (12 dB/octave); within 0.07–0.10 dB (Q 0.5, 0.707, 1) | [measured] |
+| `LO6DB`, `HI6DB` | unused | 1st order (6 dB/octave), −3 dB at the band frequency | [measured] |
+| `BANDPASS` | cookbook Q | constant-skirt form `s / (s² + s/Q + 1)`: centre +20·log10(Q) dB (Q 2: +6.0 dB) | [measured] |
+| `NOTCH` | cookbook Q | RBJ cookbook notch | [measured] |
+| `ALLPASS` | cookbook Q | flat level; phase of the 2nd-order all-pass (−180° at the band frequency) | [measured] |
+| `INVERSION` | unused | flat level; polarity inverted (180°) | [measured] |
+
+- Slope S and cookbook Q of a shelf: `1/Q² = (A + 1/A)(1/S − 1) + 2` with `A = 10^(boost/40)`. For a steep slope at a large height the right side turns negative and the cookbook form ends; what the speakers do there is not measured.
+- The EQ runs at **48 kHz**: near the top (a peak at 14 kHz, a high shelf at 12 kHz) the digital cookbook biquad at 48 kHz matches clearly better than the analog shape — a peak there is narrower than its analog form [measured].
+- A second session with the microphone moved repeated a shelf of the first within 0.03 dB [measured].
+- On the KH 750's own woofer a peak at 50 Hz (Q 2, ±6 dB) matched the same cookbook shape, and an earlier single-tone check (50 Hz sine, Sub output meter, 21 cases) agreed within about 0.8 dB [measured].
 
 ## Clicks
 
@@ -97,7 +111,8 @@ The KH 120 II has no `eq1`: `audio/out/eq1/enabled` is rejected, and the device'
   | `out` | `LOWPASS` | 80 Hz | 0.7 | true | 0 | [measured] |
   | `out1`, `out2` | `HIGHPASS` | 80 Hz | 0.7 | true | 0 | [measured] |
 
-  Derived from these settings, not measured as a curve: two second-order bands with Q 0.7 in a row make a 4th-order (24 dB per octave) crossover at 80 Hz, −6 dB at the crossover frequency. When a receiver's bass management already filters the subwoofer feed, the KH 750's low pass comes on top of it.
+  These are the settings read on 2026-10-17; on 2026-10-21 the measured unit's input-B crossover had both bands switched off by its owner.
+- **Crossover shape** [measured] (KH 750 woofer, input B fed with a receiver's LFE, channel B mode `Ext.BM LFE (fullrange)`, rear bass management switch `DISABLED`): with both low-pass bands on at 80 Hz the response is −6.3 dB at 80 Hz, with one band −3.3 dB; the same at 40 Hz and 120 Hz. So the two 2nd-order bands with Q 0.7 in a row make a crossover of about 24 dB per octave (Linkwitz-Riley), as the cookbook shapes predict. It acts in this mode once its bands are on; with both bands off its frequency changes nothing. Far above the crossover frequency the measurement reached its floor (about −14 to −21 dB), so the deep stop band is not measured. When a receiver's bass management already filters the subwoofer feed, the KH 750's low pass comes on top of it.
 - The crossover is write-tested (one band, restored; see [Writing one band](#writing-one-band)) [measured].
 - KH 80 DSP, KH 150 and other KH 750 firmware versions: not tested on hardware.
 

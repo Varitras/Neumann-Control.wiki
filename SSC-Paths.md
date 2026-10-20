@@ -86,7 +86,7 @@ On the KH 750, `audio/out` drives its own woofer and `audio/out1` / `audio/out2`
 | `audio/in/current_input` | String, read-only | e.g. `ANALOG INPUT` | – | read yes | read yes | [measured] |
 | `audio/digital_bypass` | Boolean | – | – | – | read yes | [measured] |
 
-The `audio/out/delay` and `audio/out/mute` write tests wrote back the value just read; the device echoed it [measured]. Out of range, the KH 750 clamps a delay set to its limit: `2000` was echoed and read back as `1000`, `-5` as `0` [measured]. The KH 120 II delay was not tested out of range.
+The `audio/out/delay` and `audio/out/mute` write tests wrote back the value just read; the device echoed it [measured]. Out of range, the KH 750 clamps a delay set to its limit: `2000` was echoed and read back as `1000`, `-5` as `0` [measured]. The KH 120 II delay was not tested out of range. Measured acoustically on a KH 120 II with REW's acoustic timing reference: 48, 480 and 960 samples delayed the speaker by 1.000, 10.000 and 19.999 ms, so the unit is exactly samples at 48 kHz [measured]. `audio/out/level` works in exact dB: 6 and 12 dB lower changed the response by 5.94 and 11.94 dB (KH 120 II), 6 dB by 5.94 dB on the KH 750's woofer [measured].
 
 ### KH 750: `audio/out` or `audio/out5`
 
