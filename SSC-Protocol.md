@@ -85,7 +85,7 @@ Example of a partial answer (both models) [measured]:
 <- {"audio":{"out":{"level":100.0}},"osc":{"error":[{"audio":{"out":[404,{"desc":"address not found"}]}}]}}
 ```
 
-Because the error of a bundle can sit at a parent node (see below), one leaf per message keeps every reply unambiguous; it costs one request per value. Per-path reference: [[SSC-Paths]].
+Because the error of a bundle can sit at a parent node (see below), one leaf per message keeps every reply unambiguous; it costs one request per value. A bundle also has to stay within the request limit of 29 JSON tokens (see [Error codes](#error-codes)): two 10-band EQ leaves in one message are already refused. Per-path reference: [[SSC-Paths]].
 
 ## Error replies
 

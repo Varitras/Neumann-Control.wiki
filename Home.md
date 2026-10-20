@@ -26,6 +26,7 @@ Anything without one of these marks is either left out or labelled *not tested o
 | Every typed leaf the device's own schema lists answers a get: 52 on the KH 120 II, 131 on the KH 750 (plus 12 untyped `osc/*` protocol nodes) | [measured] |
 | A container query (e.g. `{"device":null}`) is answered with 404, not dumped | [measured] |
 | A bundled message (several leaves, gets and sets mixed) is answered partially: working leaves are answered or applied, the rest come back as errors in the same line | [measured] |
+| A request may hold at most 29 JSON tokens (objects, arrays, keys, values, `null` and the `osc/xid` included); a longer one is refused with 413 `request too long` (KH 120 II) | [measured] |
 | Error codes sit nested inside the request's address tree under `osc/error`, not flat | [measured] |
 | `osc/schema` and `osc/limits` (introspection) work on both tested firmware versions; the `writeable` flag in `osc/limits` is unreliable | [measured] |
 | Address patterns (`*`, `?`), `osc/xid`, `osc/ping`, `osc/version` and subscriptions work | [measured] |
