@@ -180,17 +180,29 @@ Every path below was rejected on all four units (two per model) in the 2026-10-1
 
 No typed leaf the device's own schema lists answers `404` [measured].
 
+## Mute persist and input mix
+
+Both are in the device's own schema on every output (`out1`, `out2` on the KH 750 only) and were write-tested on 2026-10-20: written, read back and restored, on the KH 120 II (`out`) and the KH 750 (`out`, `out1`, `out2`), with CONTROL / CONTROL MODE on NETWORK [measured].
+
+| Path | Type | Range / values | KH 120 II | KH 750 | Source |
+|---|---|---|---|---|---|
+| `audio/out*/mute_persist` | Boolean | – | read yes, **write yes** | read yes, **write yes** | [measured] |
+| `audio/out*/mixer/levels` | list of 2 floats | −100 to 0 dB each | read yes, **write yes** | read yes, **write yes** | [measured] |
+
+- `mute_persist`: what it does was not measured; the test only toggled it and set it back, with mute itself untouched.
+- `mixer/levels` is the share of each input in that output: entry 0 is **input A**, entry 1 **input B**. With a tone at input B of a KH 750, −6 dB on an entry moved that output's meter by −6.0 dB (`out` entry 1 → Sub, `out1` entry 0 → A, `out2` entry 1 → B), the other meters by at most 0.1 dB [measured].
+- Values read: KH 120 II `out` `[0, -100]`; KH 750 `out` `[0, 0]`, `out1` `[0, -100]`, `out2` `[-100, 0]`, so by default the output sockets A and B carry input A and B, and the subwoofer both [measured].
+- Only whole lists were written; whether `null` keeps an entry is **not tested on hardware**.
+
 ## Further leaves in the schema
 
 These leaves are in the device's own schema and answer a `get` on both units of each model [measured]. Writes are **not tested on hardware**.
 
 | Path | Model | Measured reply and `osc/limits` details |
 |---|---|---|
-| `audio/out*/mute_persist` | both (`out1`, `out2` on KH 750 only) | Boolean |
-| `audio/out*/mixer/levels` | both (`out1`, `out2` on KH 750 only) | list of 2 floats, −100 to 0 dB |
 | `device/update/enable`, `device/update/startover` | both | Boolean |
 | `device/auth/exclusive`, `device/system` | both | String, max. 64 characters, flagged writeable |
-| `device/time`, `device/timeprecision` | both | Number (integer), const |
+| `device/time`, `device/timeprecision` | both | Number (integer), const; both read `0` on both models, also 2 s later |
 | `device/network/ether/macs` | both | a single String (not a list), const; carries the MAC address – never publish its value |
 
 See also: [[SSC-Protocol]] · [[EQ]] · [[Device-Behaviour]] · [[Limits-and-Untested]]

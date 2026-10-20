@@ -27,7 +27,8 @@ On both, every typed leaf the device's own schema lists answers a get: 52 on the
 | `device/save_settings` on KH 120 II / KH 750 | Measured 404 on both (path does not exist) | [measured] |
 | KH 805 II / KH 810 II / KH 870 II | Completely untested | – |
 | SSC-triggered factory reset, reboot duration | Not tested on hardware | – |
-| Writes to `mute_persist`, `mixer/levels`, `device/update/*`, `device/auth/exclusive`, `device/system` | Not tested on hardware | – |
+| Writes to `device/update/*`, `device/auth/exclusive`, `device/system` | Not tested on hardware | – |
+| What `mute_persist` does; whether `null` keeps an entry of `mixer/levels` | Not tested on hardware (both are write-tested, see [[SSC-Paths]]) | – |
 
 ### Facts taken only from khtool
 
@@ -57,7 +58,7 @@ These come from khtool's source code or its maintainer's statements in the khtoo
 Both firmwares answer `osc/schema` and `osc/limits` [measured]. `osc/limits` reports a `writeable` flag per leaf [measured], and the khtool schema dump carries the same flag [khtool] (schema dump). Write tests disagree with it in both directions:
 
 - **Flagged writeable, but writes are refused:** the 17 fields below, 7 on the KH 120 II and 10 on the KH 750 [measured]; where the reply was recorded (`ui/input_gain`, `ui/bass_management`, `ui/control_mode`, `ui/auto_standby`) it was 405 "method not allowed" [measured]. The control mode is set by the CONTROL / CONTROL MODE switch on the back [manual]; on the KH 750 `ui/control_mode` reads `LOCAL` or `NETWORK` according to the switch, and `device/standby/enabled` and `ui/auto_standby` follow the AUTO STANDBY switch [measured].
-- **Writable, but without the flag:** `audio/out/mute`, `audio/out/delay`, `device/standby/auto_standby_time` and `device/standby/level` (both models) accept writes although `osc/limits` does not flag them [measured]. `audio/out/level` and `ui/logo/brightness` carry no flag either [measured] and are written in normal operation [in use], without a separate recorded write test. The EQ leaves carry no `writeable` key and accept one-band writes on every container [measured].
+- **Writable, but without the flag:** `audio/out/mute`, `audio/out/delay`, `device/standby/auto_standby_time` and `device/standby/level` (both models) accept writes although `osc/limits` does not flag them [measured]. `audio/out/level` and `ui/logo/brightness` carry no flag either [measured] and are written in normal operation [in use], without a separate recorded write test. The EQ leaves carry no `writeable` key and accept one-band writes on every container [measured]; `mute_persist` and `mixer/levels` carry no flag and accept writes on every output (see [[SSC-Paths]]) [measured].
 
 Only a write test decides.
 
