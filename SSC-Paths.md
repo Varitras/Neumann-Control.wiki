@@ -201,7 +201,7 @@ These leaves are in the device's own schema and answer a `get` on both units of 
 | Path | Model | Measured reply and `osc/limits` details |
 |---|---|---|
 | `device/update/enable`, `device/update/startover` | both | Boolean |
-| `device/auth/exclusive`, `device/system` | both | String, max. 64 characters, flagged writeable |
+| `device/auth/exclusive`, `device/system` | both | String, max. 64 characters, flagged writeable; `device/system` read an empty string on all four units (2026-10-23) |
 | `device/time`, `device/timeprecision` | both | Number (integer), const; both read `0` on both models, also 2 s later |
 | `device/network/ether/macs` | both | a single String (not a list), const; carries the MAC address – never publish its value |
 
