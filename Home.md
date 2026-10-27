@@ -1,6 +1,6 @@
 # Neumann KH SSC Reference
 
-This wiki describes the **Sennheiser Sound Control protocol (SSC)** and the behaviour of Neumann KH DSP loudspeakers as measured on real hardware. It applies to every SSC client, not only to this repository's app: [Neumann Control](https://github.com/Varitras/Neumann-Control) (Windows app) and [Neumann Connect](https://github.com/Varitras/neumann-connect) (Home Assistant integration) both build on it. How each client uses the protocol is described in its own README and, for the integration, in the [Neumann Connect wiki](https://github.com/Varitras/neumann-connect/wiki).
+This wiki describes the **Sennheiser Sound Control protocol (SSC)** and the behaviour of Neumann KH DSP loudspeakers as measured on real hardware. It applies to every SSC client, not only to this repository's app: [Neumann Control](https://github.com/Varitras/Neumann-Control) (Windows and Linux app) and [Neumann Connect](https://github.com/Varitras/neumann-connect) (Home Assistant integration) both build on it. How each client uses the protocol is described in its own README and, for the integration, in the [Neumann Connect wiki](https://github.com/Varitras/neumann-connect/wiki).
 
 ## Source legend
 
