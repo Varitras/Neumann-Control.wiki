@@ -19,7 +19,7 @@ Every typed leaf in the device's own schema answers a `get`: 52 on the KH 120 II
 
 The `writeable` flag in `osc/limits` is **not reliable**: all 17 fields measured as not writable (7 on the KH 120 II, 10 on the KH 750) are flagged `writeable` there [measured]. Only a write test decides.
 
-"write yes" applies with the CONTROL / CONTROL MODE switch on NETWORK; on LOCAL every write answers `401` (see [[Device-Behaviour]]) [measured]. Error replies and their codes: [[SSC-Protocol]].
+"write yes" applies with the CONTROL / CONTROL MODE switch on NETWORK; on LOCAL every write to such a field answers `401`, while a read-only field keeps answering `405` (see [[Device-Behaviour]]) [measured]. Error replies and their codes: [[SSC-Protocol]].
 
 ## Protocol (`osc/*`)
 
@@ -32,7 +32,7 @@ Probed on one unit of each model, with the same answer on both models [measured]
 | `osc/limits` | answered: a list with one dict (always `type`; depending on the leaf `desc`, `units`, `min`, `max`, `inc`, `option`, `count`, `length`, `const`, `subscr`, `writeable`) | answered, same form | [measured] |
 | `osc/version` | `"1.1"` | `"1.1"` | [measured] |
 | `osc/ping` | `null` | `null` | [measured] |
-| `osc/xid` | echoed in the same reply line as the answer (numbers and strings) | same | [measured] |
+| `osc/xid` | echoed in the same reply line as the answer (numbers and strings), error replies included (401, 404, 405, 406) | same | [measured] |
 | `osc/feature/pattern` | `"*?"` | `"*?"` | [measured] |
 | `osc/feature/subscription` | `true` | `true` | [measured] |
 | `osc/state/subscribe` | subscriptions work (see [[SSC-Protocol]]) | same | [measured] |

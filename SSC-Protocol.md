@@ -156,7 +156,7 @@ A full walk with one request per level and one `osc/limits` request per leaf too
 | Pattern in a container name | `{"audio":{"*":{"level":null}}}` | `level` of every output (one on the KH 120 II, three on the KH 750) | [measured] |
 | Pattern `?` | `{"audio":{"out?":{"level":null}}}` | `out1` and `out2` on the KH 750 | [measured] |
 | No match | e.g. `out?` on the KH 120 II | `{}`, no error | [measured] |
-| Transaction id | `{"osc":{"xid":4711},"audio":{"out":{"level":null}}}` | The answer plus `"osc":{"xid":4711}` in the **same line**; string ids work too. The xid adds 4 tokens to the 29-token request limit: a set of a 20-entry list four levels deep (an `eq3` leaf of the KH 120 II) is exactly 29 tokens without it and refused with it (413), so such a request goes without an xid and its reply is matched by its path (see [Error codes](#error-codes)) | [measured] |
+| Transaction id | `{"osc":{"xid":4711},"audio":{"out":{"level":null}}}` | The answer plus `"osc":{"xid":4711}` in the **same line**; string ids work too. Error replies echo it too, next to `error` in the same `osc` object: `{"osc":{"error":[...],"xid":4711}}` (401, 404 for an unknown path or `osc` method, 405, 406, a partly answered bundle). The xid adds 4 tokens to the 29-token request limit: a set of a 20-entry list four levels deep (an `eq3` leaf of the KH 120 II) is exactly 29 tokens without it and refused with it (413), so such a request goes without an xid and its reply is matched by its path (see [Error codes](#error-codes)) | [measured] |
 | Ping | `{"osc":{"ping":null}}` | `{"osc":{"ping":null}}` | [measured] |
 | Protocol version | `{"osc":{"version":null}}` | `"1.1"` | [measured] |
 | Subscription support | `{"osc":{"feature":{"subscription":null}}}` | `true` | [measured] |
