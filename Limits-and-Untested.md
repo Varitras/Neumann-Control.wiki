@@ -29,7 +29,6 @@ On both, every typed leaf the device's own schema lists answers a get: 52 on the
 | SSC-triggered factory reset, reboot duration | Not tested on hardware | – |
 | Writes to `device/update/*`, `device/auth/exclusive`, `device/system` | Not tested on hardware | – |
 | What `mute_persist` does; whether `null` keeps an entry of `mixer/levels` | Not tested on hardware (both are write-tested, see [[SSC-Paths]]) | – |
-| Request size limit on the KH 750 | Measured only on the KH 120 II (29 tokens) | – |
 | `audio/out/delay` unit on the KH 750 | Not measured directly (REW times a subwoofer from its impulse start and scattered by several ms); a summed measurement showed the delay acting in the bass only. On the KH 120 II the unit is measured (see [[SSC-Paths]]) | [measured] |
 | Shelves steeper than the cookbook form allows for their height; the crossover's deep stop band | Not measured | – |
 
@@ -55,7 +54,7 @@ These come from khtool's source code or its maintainer's statements in the khtoo
 | Connection slots | With one client connection open, 3 more connections to each model were accepted and the next one timed out at connect, without refusal or reset: probably 4 per speaker. When other clients (Neumann software such as MA 1, scripts, home automation) use up the slots, a new connection times out instead of being refused | [measured] |
 | Out-of-range set | Depends on the path: the KH 750 clamps `audio/out/delay` (`2000` gave `1000`, `-5` gave `0`); the KH 120 II refuses `ui/logo/brightness` `200` and `-10` with 406 and keeps the value. Other paths not tested | [measured] |
 | EQ arrays | A set must have the container's full length; `null` keeps a band unchanged, a shorter array answers 406 (see [[EQ]]) | [measured] |
-| Request size | At most 29 JSON tokens per request, else 413 `request too long` (KH 120 II); a 20-band EQ leaf fits only without an `osc/xid`, a whole band never fits in one message (see [[SSC-Protocol]]) | [measured] |
+| Request size | At most 29 JSON tokens per request, else 413 `request too long` (both models); a 20-band EQ leaf fits only without an `osc/xid`, a whole band never fits in one message (see [[SSC-Protocol]]) | [measured] |
 
 ## The `writeable` flag is unreliable
 
