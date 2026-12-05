@@ -34,7 +34,7 @@ An array of the container's full length with `null` in every place but one chang
 
 Writing one band this way cannot overwrite a change another client made to a different band in the meantime.
 
-**Request size:** both models refuse a request of more than 29 JSON tokens with 413 `request too long`. A set of a 20-band leaf (`eq3`) is exactly 29 tokens; with an `osc/xid` it is 33 and refused, so such writes go without the xid. The six leaves of one band in one message are refused for the same reason: a band is always written leaf by leaf [measured]. Details: [[SSC-Protocol]]. Asking for a container instead of a leaf does not return its leaves: `{"audio":{"out":{"eq2":null}}}` answers 404 at the container, on both models [measured]. Error format: [[SSC-Protocol]].
+**Request size:** both models take a request of 29 JSON tokens and refuse one of 31 or more with 413 `request too long` (30 not tested). A set of a 20-band leaf (`eq3`) is exactly 29 tokens; with an `osc/xid` it is 33 and refused, so such writes go without the xid. The six leaves of one band in one message are refused for the same reason: a band is always written leaf by leaf [measured]. Details: [[SSC-Protocol]]. Asking for a container instead of a leaf does not return its leaves: `{"audio":{"out":{"eq2":null}}}` answers 404 at the container, on both models [measured]. Error format: [[SSC-Protocol]].
 
 ## What gain and boost do
 

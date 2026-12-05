@@ -54,7 +54,7 @@ These come from khtool's source code or its maintainer's statements in the khtoo
 | Connection slots | With one client connection open, 3 more connections to each model were accepted and the next one timed out at connect, without refusal or reset: probably 4 per speaker. When other clients (Neumann software such as MA 1, scripts, home automation) use up the slots, a new connection times out instead of being refused | [measured] |
 | Out-of-range set | Depends on the path: the KH 750 clamps `audio/out/delay` (`2000` gave `1000`, `-5` gave `0`); the KH 120 II refuses `ui/logo/brightness` `200` and `-10` with 406 and keeps the value. Other paths not tested | [measured] |
 | EQ arrays | A set must have the container's full length; `null` keeps a band unchanged, a shorter array answers 406 (see [[EQ]]) | [measured] |
-| Request size | At most 29 JSON tokens per request, else 413 `request too long` (both models); a 20-band EQ leaf fits only without an `osc/xid`, a whole band never fits in one message (see [[SSC-Protocol]]) | [measured] |
+| Request size | 29 JSON tokens per request are taken, 31 or more refused with 413 `request too long` (both models; 30 not tested); a 20-band EQ leaf fits only without an `osc/xid`, a whole band never fits in one message (see [[SSC-Protocol]]) | [measured] |
 
 ## The `writeable` flag is unreliable
 
