@@ -37,6 +37,23 @@ Source marks **[measured]**, **[khtool]**, **[manual]**: see the legend on [[Hom
 
 "Write" here means CONTROL / CONTROL MODE on NETWORK. With the KH 750 on LOCAL, writes are refused with 401 and `auto_standby_time` reads 19 instead of the network value (see [Control mode](#control-mode-local--network)) [measured].
 
+## Signal path (KH 750)
+
+The order of the stages, from Neumann's technical block diagram of the KH 750 DSP [manual]. The bass management filters sit before the sum, so they act per input.
+
+| Output | Stages in order | Source |
+|---|---|---|
+| Own woofer (`audio/out`) | inputs → routing and bass management → Σ → EQ → delay of the PHASE switch → low cut → time-of-flight delay → gain (OUTPUT LEVEL and INPUT GAIN) → polarity → limiters → amplifier | [manual] |
+| Sockets A and B (`audio/out1`, `audio/out2`) | inputs → routing and bass management → EQ → delay of the PHASE switch → FIR phase correction → time-of-flight delay → analog and digital output | [manual] |
+
+- **Not in the diagram:** a gain stage for the sockets, although `audio/out1/level` and `audio/out2/level` exist [measured], and the place of mute and of the meters. The output meters sit after the EQ [measured].
+- **No path known:** the FIR phase correction has no leaf of its own among the known paths (see [[SSC-Paths]]).
+- **Delay:** `audio/out/delay` is probably the time-of-flight delay, because the diagram marks that stage as available only over the network. Not tested on hardware.
+- **Phase:** the two SUBWOOFER PHASE switches add up: `ui/subwoofer_phase` gives 0 to −135° and `ui/subwoofer_phase_inversion` (`0` or `-180`) another −180°, so −315° at most [manual]. Both are read-only over SSC [measured].
+- **Sockets with other speakers:** on NETWORK, with a KH 120 II or KH 150 set up as satellites in Neumann's MA 1 software, the sockets pass the input on unchanged, without high pass or alignment; those speakers filter for themselves [manual].
+
+For other models no block diagram was available, so the order of their stages is not documented here.
+
 ## Firmware
 
 | Aspect | Detail | Source |

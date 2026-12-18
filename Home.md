@@ -54,7 +54,7 @@ Firmware versions are reported with underscores (`major_minor_patch`) [measured]
 | [[SSC-Protocol]] | Wire format, requests and replies, error format and codes, introspection, patterns and subscriptions, timing, connections |
 | [[SSC-Paths]] | Path reference per model: type, range, unit, readable/writable |
 | [[Identity-and-Discovery]] | Identity paths, mDNS records, IPv6 addressing |
-| [[Device-Behaviour]] | Standby, control mode, settings persistence, factory reset, timing |
+| [[Device-Behaviour]] | Standby, KH 750 signal path, control mode, settings persistence, factory reset, timing |
 | [[EQ]] | EQ containers and leaves, what gain and boost do, filter shapes, KH 750 outputs and crossover |
 | [[Limits-and-Untested]] | Protocol limits, the unreliable `writeable` flag, everything not verified on hardware |
 
